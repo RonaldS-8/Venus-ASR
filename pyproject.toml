@@ -1,0 +1,22 @@
+[project]
+name = "venus-asr"
+version = "0.0.1"
+description = "Self-hosted zh/en speech input: large hotword lists, tidying without rewriting"
+requires-python = ">=3.10"
+dependencies = ["g2p_en", "jieba", "kaldialign", "nltk", "numpy", "pypinyin", "soundfile", "torch"]
+
+[tool.black]
+line-length = 88
+target-version = ["py310"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py310"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP", "B", "ANN"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
